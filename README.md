@@ -37,3 +37,4 @@ commit 4
 commit 5
 BUG: сломано на коммите 6
 commit 7
+commit 8
