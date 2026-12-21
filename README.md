@@ -30,3 +30,4 @@ rebase demo 2
 
 rebase demo 3
 reflog demo
+commit 1
