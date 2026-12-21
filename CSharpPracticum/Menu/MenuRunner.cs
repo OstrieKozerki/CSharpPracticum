@@ -1,26 +1,32 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
-using CSharpPracticum.Common;
-using CSharpPracticum.Tasks.Level1;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using CSharpPracticum.Common;
 
 namespace CSharpPracticum.Menu
 {
     public class MenuRunner
     {
         private readonly List<ITask> _level1Tasks;
+        private readonly List<ITask> _level2Tasks;
+        private readonly List<ITask> _level3Tasks;
 
         public MenuRunner()
         {
-            _level1Tasks = Assembly.GetExecutingAssembly()
+            _level1Tasks = LoadTasks("CSharpPracticum.Tasks.Level1");
+            _level2Tasks = LoadTasks("CSharpPracticum.Tasks.Level2");
+            _level3Tasks = LoadTasks("CSharpPracticum.Tasks.Level3");
+        }
+
+        private static List<ITask> LoadTasks(string ns)
+        {
+            return Assembly.GetExecutingAssembly()
                 .GetTypes()
                 .Where(t => typeof(ITask).IsAssignableFrom(t)
                             && !t.IsInterface
                             && !t.IsAbstract
-                            && t.Namespace == "CSharpPracticum.Tasks.Level1")
+                            && t.Namespace == ns)
                 .Select(t => (ITask)Activator.CreateInstance(t)!)
                 .OrderBy(t =>
                 {
@@ -46,12 +52,13 @@ namespace CSharpPracticum.Menu
                 switch (choice)
                 {
                     case "1":
-                        RunLevel1Menu();
+                        RunLevelMenu("Уровень 1: Базовый", _level1Tasks);
                         break;
                     case "2":
+                        RunLevelMenu("Уровень 2: Средний", _level2Tasks);
+                        break;
                     case "3":
-                        Console.WriteLine("Уровень пока не реализован.");
-                        Pause();
+                        RunLevelMenu("Уровень 3: Продвинутый", _level3Tasks);
                         break;
                     case "4":
                     case "0":
@@ -65,26 +72,35 @@ namespace CSharpPracticum.Menu
             }
         }
 
-        private void RunLevel1Menu()
+        private void RunLevelMenu(string title, List<ITask> tasks)
         {
+            if (tasks.Count == 0)
+            {
+                Console.Clear();
+                Console.WriteLine($"--- {title} ---");
+                Console.WriteLine("Пока нет реализованных заданий этого уровня.");
+                Pause();
+                return;
+            }
+
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("--- Уровень 1: Базовый ---");
-                for (int i = 0; i < _level1Tasks.Count; i++)
-                    Console.WriteLine($"{i + 1}. {_level1Tasks[i].Title}");
-                Console.WriteLine($"{_level1Tasks.Count + 1}. Назад");
+                Console.WriteLine($"--- {title} ---");
+                for (int i = 0; i < tasks.Count; i++)
+                    Console.WriteLine($"{i + 1}. {tasks[i].Title}");
+                Console.WriteLine($"{tasks.Count + 1}. Назад");
                 Console.Write("\nВыберите задание: ");
 
                 string? input = Console.ReadLine();
                 if (int.TryParse(input, out int num))
                 {
-                    if (num >= 1 && num <= _level1Tasks.Count)
+                    if (num >= 1 && num <= tasks.Count)
                     {
-                        RunTask(_level1Tasks[num - 1]);
+                        RunTask(tasks[num - 1]);
                         continue;
                     }
-                    if (num == _level1Tasks.Count + 1)
+                    if (num == tasks.Count + 1)
                         return;
                 }
                 Console.WriteLine("Неверный выбор.");
