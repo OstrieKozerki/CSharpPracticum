@@ -17,3 +17,10 @@ eba7127 HEAD@{4}: commit (merge): fix: resolve conflict in README
 0905441 HEAD@{12}: checkout: moving from main to feature/git-basics
 0905441 HEAD@{13}: checkout: moving from conflict-branch to main
 0905441 HEAD@{14}: commit (initial): feat: tasks 01-14 level 1
+
+## Уровень 2 — Средний (задания 16–35)
+
+Статус: в работе
+
+- Задание 35 — Методы git
+- ...
