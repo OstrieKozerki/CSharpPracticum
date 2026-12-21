@@ -24,3 +24,8 @@ eba7127 HEAD@{4}: commit (merge): fix: resolve conflict in README
 
 - Задание 35 — Методы git
 - ...
+rebase demo 1
+
+rebase demo 2
+
+rebase demo 3
