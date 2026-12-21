@@ -29,3 +29,4 @@ rebase demo 1
 rebase demo 2
 
 rebase demo 3
+reflog demo
