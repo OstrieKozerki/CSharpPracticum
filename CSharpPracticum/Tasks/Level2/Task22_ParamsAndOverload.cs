@@ -19,12 +19,16 @@ public sealed class Task22_ParamsAndOverload : ITask
     public void Run()
     {
         Console.WriteLine($"Sum(1,2,3) = {Sum(1, 2, 3)}");
-        Console.WriteLine($"Sum(new[]{{1,2,3}}) = {Sum((int[])new[] { 1, 2, 3 })}");
+        Console.WriteLine($"Sum(new[]{{1,2,3}}) = {Sum(new[] { 1, 2, 3 })}");
         Console.WriteLine($"Sum() = {Sum()}");
     }
 
-    private static int Sum(params int[] numbers) => SumArray(numbers);
-    private static int Sum(int[] numbers) => SumArray(numbers);
+    private static int Sum(params int[] numbers)
+    {
+        int sum = 0;
+        foreach (int n in numbers) sum += n;
+        return sum;
+    }
 
     private static int SumArray(int[] numbers)
     {
