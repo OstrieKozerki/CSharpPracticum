@@ -23,7 +23,7 @@ catch (SqlException ex)
     Console.WriteLine($"SQL ошибка: {ex.Message}");
 }
 
-// Task 29: параметризованный INSERT
+// Task 29: INSERT
 async Task AddEmployee(string name, decimal salary, int deptId)
 {
     await using var conn = new SqlConnection(connStr);
