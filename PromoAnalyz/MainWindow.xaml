@@ -1,0 +1,40 @@
+﻿<Window x:Class="PromoAnalyz.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PromoAnalyze" Height="700" Width="1250">
+    <Grid>
+        <ContentControl x:Name="MainContent" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <DockPanel x:Name="MainPanel" Visibility="Collapsed">
+            <Border DockPanel.Dock="Top"
+        Background="White"
+        BorderBrush="#E1E7F0"
+        BorderThickness="0,0,0,1"
+        Padding="16,10">
+                <DockPanel LastChildFill="False">
+                    <TextBlock Text="PromoAnalyze"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="#2D6CDF"
+                   VerticalAlignment="Center"/>
+
+                    <Button DockPanel.Dock="Right"
+                Content="Выход"
+                Width="90"
+                Height="30"
+                Background="#DC2626"
+                Click="Logout_Click"/>
+                </DockPanel>
+            </Border>
+
+            <TabControl x:Name="Tabs" SelectionChanged="Tabs_SelectionChanged">
+                <TabItem Header="Дашборд" x:Name="DashboardTab"/>
+                <TabItem Header="Аналитика" x:Name="AnalyticsTab"/>
+                <TabItem Header="Пользователи" x:Name="UsersTab"/>
+                <TabItem Header="Профиль" x:Name="ProfileTab"/>
+                <TabItem Header="Админ" x:Name="AdminTab"/>
+                <TabItem Header="Настройки" x:Name="SettingsTab"/>
+            </TabControl>
+        </DockPanel>
+    </Grid>
+</Window>

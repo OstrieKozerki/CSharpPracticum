@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="PromoAnalyz.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F7FA">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+            <StackPanel MaxWidth="600" HorizontalAlignment="Left">
+
+                <Border Background="White" CornerRadius="10" BorderBrush="#E1E7F0" BorderThickness="1" Padding="16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="О проекте" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Text="PromoAnalyze v1.0.0" FontWeight="SemiBold"/>
+                        <TextBlock Text="Панель анализа рекламных интеграций" Foreground="#6B7280"/>
+                        <TextBlock Text="Стек: WPF, .NET Framework 4.8, SQL Server" Foreground="#6B7280"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="10" BorderBrush="#E1E7F0" BorderThickness="1" Padding="16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Подключение к БД" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <Button Content="Проверить подключение"
+                                Command="{Binding CheckDbCommand}"
+                                Width="200" Height="32" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="10" BorderBrush="#E1E7F0" BorderThickness="1" Padding="16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Скрытые компании" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <ItemsControl ItemsSource="{Binding Companies}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Name}" IsChecked="{Binding IsHidden}" Margin="0,2"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Content="Сохранить скрытые"
+                                Command="{Binding SaveCompaniesCommand}"
+                                Width="200" Height="32" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" CornerRadius="10" BorderBrush="#E1E7F0" BorderThickness="1" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Смена пароля" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="Старый пароль" Foreground="#6B7280"/>
+                        <PasswordBox x:Name="OldPwdBox" Margin="0,4,0,8"/>
+
+                        <TextBlock Text="Новый пароль" Foreground="#6B7280"/>
+                        <PasswordBox x:Name="NewPwdBox" Margin="0,4,0,8"/>
+
+                        <TextBlock Text="Повтор нового пароля" Foreground="#6B7280"/>
+                        <PasswordBox x:Name="RepeatPwdBox" Margin="0,4,0,10"/>
+
+                        <Button Content="Сменить пароль"
+                                Click="ChangePassword_Click"
+                                Width="200" Height="32" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{Binding Status}" Foreground="#2D6CDF" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

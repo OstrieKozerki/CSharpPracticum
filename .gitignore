@@ -1,0 +1,37 @@
+﻿# Build results
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# NuGet
+packages/
+*.nupkg
+
+# Publish
+publish/
+*.publishsettings
+
+# Local DB / logs
+*.mdf
+*.ldf
+*.db
+*.log
+
+# Secrets / local config
+App.local.config
+secrets.json
+
+# OS
+Thumbs.db
+.DS_Store

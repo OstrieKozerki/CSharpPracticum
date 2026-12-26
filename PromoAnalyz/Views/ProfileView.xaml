@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="PromoAnalyz.Views.ProfileView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="10" Background="White">
+        <StackPanel MaxWidth="600" HorizontalAlignment="Left">
+            <TextBlock Text="Личный кабинет" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,15"/>
+
+            <Border BorderBrush="{Binding RoleColor}" BorderThickness="2" CornerRadius="8" Padding="12" Margin="0,0,0,15">
+                <StackPanel>
+                    <TextBlock Text="{Binding Login}" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding RoleText}" Foreground="{Binding RoleColor}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding RegisteredAt, StringFormat=Регистрация: {0}}" Foreground="#6B7280"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Статус" Foreground="#6B7280"/>
+            <TextBox Text="{Binding Status, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+
+            <TextBlock Text="О себе" Foreground="#6B7280"/>
+            <TextBox Text="{Binding Bio, UpdateSourceTrigger=PropertyChanged}"
+                     AcceptsReturn="True" Height="80" TextWrapping="Wrap" Margin="0,4,0,12"/>
+
+            <CheckBox Content="Профиль открыт для других" IsChecked="{Binding IsPublic}" Margin="0,0,0,15"/>
+
+            <Button Content="Сохранить" Click="Save_Click" Width="150" Height="36"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

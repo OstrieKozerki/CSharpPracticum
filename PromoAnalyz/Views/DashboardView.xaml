@@ -1,0 +1,118 @@
+﻿<UserControl x:Class="PromoAnalyz.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Background="#F5F7FA">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Карточка фильтров -->
+        <Border Grid.Row="0" Background="White" CornerRadius="10" BorderBrush="#E1E7F0" BorderThickness="1" Padding="14" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Фильтры" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+                <WrapPanel>
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="Бренд" Foreground="#6B7280" FontSize="12"/>
+                        <ComboBox ItemsSource="{Binding Companies}" SelectedItem="{Binding SelectedCompany}" Width="150" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="Тема" Foreground="#6B7280" FontSize="12"/>
+                        <ComboBox ItemsSource="{Binding Topics}" SelectedItem="{Binding SelectedTopic}" Width="150" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="Формат" Foreground="#6B7280" FontSize="12"/>
+                        <ComboBox ItemsSource="{Binding Formats}" SelectedItem="{Binding SelectedFormat}" Width="150" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="Статус" Foreground="#6B7280" FontSize="12"/>
+                        <ComboBox ItemsSource="{Binding Statuses}" SelectedItem="{Binding SelectedStatus}" Width="150" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="Промо" Foreground="#6B7280" FontSize="12"/>
+                        <ComboBox ItemsSource="{Binding PromoOptions}"
+              SelectedItem="{Binding SelectedPromoText}"
+              Width="150" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Карточка колонок -->
+        <Border Grid.Row="1" Background="White" CornerRadius="10" BorderBrush="#E1E7F0" BorderThickness="1" Padding="14" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Отображаемые колонки" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+                <WrapPanel>
+                    <CheckBox Content="Канал" IsChecked="{Binding ShowChannel}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Тематика" IsChecked="{Binding ShowTopic}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Ссылка" IsChecked="{Binding ShowUrl}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Аудитория" IsChecked="{Binding ShowAudience}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Площадка" IsChecked="{Binding ShowPlatform}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Блогер" IsChecked="{Binding ShowBlogger}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Формат" IsChecked="{Binding ShowFormat}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Статус" IsChecked="{Binding ShowStatus}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Промо" IsChecked="{Binding ShowPromo}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Охват" IsChecked="{Binding ShowReach}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Просмотры" IsChecked="{Binding ShowViews}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Лайки" IsChecked="{Binding ShowLikes}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Комменты" IsChecked="{Binding ShowComments}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Репосты" IsChecked="{Binding ShowReposts}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Клики" IsChecked="{Binding ShowClicks}" Margin="0,0,12,6"/>
+                    <CheckBox Content="ER" IsChecked="{Binding ShowER}" Margin="0,0,12,6"/>
+                    <CheckBox Content="CTR" IsChecked="{Binding ShowCTR}" Margin="0,0,12,6"/>
+                    <CheckBox Content="Стоимость контакта" IsChecked="{Binding ShowCostPerContact}" Margin="0,0,12,6"/>
+
+                    <Button Content="Применить" Click="ApplyColumns_Click"
+                            Width="120" Height="30" Margin="8,0,0,6"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Таблица -->
+        <Border Grid.Row="2" Background="White" CornerRadius="10" BorderBrush="#E1E7F0" BorderThickness="1" Padding="8">
+            <DataGrid x:Name="Grid"
+                      ItemsSource="{Binding Integrations}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      RowHeight="32"
+                      HorizontalScrollBarVisibility="Auto">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Бренд" Binding="{Binding CompanyName}" />
+                    <DataGridTextColumn x:Name="ColChannel" Header="Канал" Binding="{Binding ChannelName}"/>
+                    <DataGridTextColumn x:Name="ColTopic" Header="Тематика" Binding="{Binding ChannelTopic}"/>
+                    <DataGridTextColumn x:Name="ColUrl" Header="Ссылка" Binding="{Binding ChannelUrl}"/>
+                    <DataGridTextColumn x:Name="ColAudience" Header="Аудитория" Binding="{Binding MainAudience}"/>
+                    <DataGridTextColumn x:Name="ColPlatform" Header="Площадка" Binding="{Binding Platform}"/>
+                    <DataGridTextColumn x:Name="ColBlogger" Header="Блогер" Binding="{Binding BloggerName}"/>
+                    <DataGridTextColumn Header="Тема" Binding="{Binding Topic}" />
+                    <DataGridTextColumn x:Name="ColFormat" Header="Формат" Binding="{Binding Format}"/>
+                    <DataGridTextColumn x:Name="ColStatus" Header="Статус" Binding="{Binding Status}"/>
+                    <DataGridCheckBoxColumn x:Name="ColPromo" Header="Промо" Binding="{Binding PromoTag}"/>
+                    <DataGridTextColumn x:Name="ColReach" Header="Охват" Binding="{Binding Reach}"/>
+                    <DataGridTextColumn x:Name="ColViews" Header="Просмотры" Binding="{Binding Views}"/>
+                    <DataGridTextColumn x:Name="ColLikes" Header="Лайки" Binding="{Binding Likes}"/>
+                    <DataGridTextColumn x:Name="ColComments" Header="Комменты" Binding="{Binding Comments}"/>
+                    <DataGridTextColumn x:Name="ColReposts" Header="Репосты" Binding="{Binding Reposts}"/>
+                    <DataGridTextColumn x:Name="ColClicks" Header="Клики" Binding="{Binding Clicks}"/>
+                    <DataGridTextColumn x:Name="ColER" Header="ER" Binding="{Binding ER, StringFormat=F2}"/>
+                    <DataGridTextColumn x:Name="ColCTR" Header="CTR" Binding="{Binding CTR, StringFormat=F2}"/>
+                    <DataGridTextColumn x:Name="ColCost" Header="Стоимость контакта" Binding="{Binding CostPerContact, StringFormat=F2}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
